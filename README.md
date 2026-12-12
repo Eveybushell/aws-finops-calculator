@@ -13,3 +13,35 @@ The target architecture is a web application hosted on AWS with a baseline cost 
 | **Dual-AZ HA NAT + S3 VPC Gateway Endpoint (70% offload) + CloudFront CDN (PAYG)** | Adds CDN cache-invalidation/TTL management; **improves** SLA by removing the Single-AZ NAT single point of failure and eliminating Cross-AZ NAT transfer fees. | $179.27 | 13.16% |
 | **S3 Lifecycle Policy** (Transition 60% of 5 TB to Standard-IA, assuming 10% monthly retrieval) | Subject to Standard-IA 30-day minimum storage duration, 128 KB minimum billable object size, and `$0.01/GB` retrieval fees if cold data is accessed unexpectedly. | $29.18 | 2.14% |
 | **Total Optimized Plan (Prod-Safe)** | **Baseline: $1,362.61/mo → Optimized: $662.82/mo** | **$699.79** | **51.36%** |
+
+## Setup and Execution Guide
+To Run Locally:
+- Open a terminal
+- `npm install`
+- `npm run dev`
+
+To Run Via Browser:
+- `https://aws-finops-calculator.vercel.app/`
+
+## AI Disclosure and Analysis
+
+```
+I used Gemini Neon 4. The prompt was a modified version of the sample, with a specification towards AWS's pricing structure.
+
+The overall first pass was mostly good. The prices didn't account for a small cost to cross-AZ data transfer ($0.01/gb). The larger issue was I was given a single plain HTML page. After some adjustments, I had a properly set up Next.js project to ease deployment to Vercel.
+```
+
+## QA checklist
+
+### Functional Calculation Verification
+- Baseline correctly sums total of default infrastructure line items
+- Total optimized cost + Total Savings = Base Cost
+
+### Baseline Default
+- After changing multiple sliders, clicking `return to baseline` correctly changes all sliders to baseline.
+
+### Responsive Design
+- Switching to mobile view in DevTools yields a responsive switch with no screen cut-offs
+
+### Browser Console Health
+- When loading page, returns all 200s and no 500s or 404s.
